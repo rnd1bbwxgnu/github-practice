@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查仓库结构
+        run: |
+          echo "触发: $GITHUB_EVENT_NAME  引用: $GITHUB_REF"
+          ls -la
+          test -f README.md  && echo "✅ README.md 存在"
+          test -f NOTES.md   && echo "✅ NOTES.md 存在"
+
+      - name: 打印 git 信息
+        run: git log --oneline -3
